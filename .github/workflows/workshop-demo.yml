@@ -1,0 +1,39 @@
+name: workshop-demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: "Build and test"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Check out code"
+        uses: actions/checkout@v4
+      - name: "Simulate build and tests"
+        run: echo "Build and tests passed"
+
+  change_approval:
+    name: "ServiceNow DevOps Change"
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Request change and wait for approval"
+        uses: ServiceNow/servicenow-devops-change@main
+        with:
+          instance-url: ${{ secrets.SN_INSTANCE_URL }}
+          tool-id: ${{ secrets.SN_ORCHESTRATION_TOOL_ID }}
+          devops-integration-token: ${{ secrets.SN_DEVOPS_INTEGRATION_TOKEN }}
+          context-github: ${{ toJSON(github) }}
+          job-name: "ServiceNow DevOps Change"
+          interval: "30"
+          timeout: "1800"
+          change-request: '{"attributes":{"short_description":"Workshop demo deployment","description":"Change created automatically by GitHub Actions","assignment_group":"YOUR_GROUP_SYS_ID"}}'
+
+  deploy:
+    name: "Deploy to production"
+    needs: change_approval
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Simulate deployment"
+        run: echo "Deployed to production"
