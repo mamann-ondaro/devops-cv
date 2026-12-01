@@ -28,7 +28,8 @@ jobs:
           job-name: "ServiceNow DevOps Change"
           interval: "30"
           timeout: "1800"
-          change-request: '{"attributes":{"short_description":"Workshop demo deployment","description":"Change created automatically by GitHub Actions","assignment_group":"47e6a3c3c3b49f10953b5dc90501316d"}}'
+          change-request: '{"attributes":{"chg_model":{"name":"DevOps"},"short_description":"Workshop demo deployment","description":"Change created automatically by GitHub Actions","assignment_group":"47e6a3c3c3b49f10953b5dc90501316d"}}'
+
 
   deploy:
     name: "Deploy to production"
