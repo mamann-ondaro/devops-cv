@@ -1,4 +1,4 @@
 # devops-cv
 Devops
 
-Adding branching
+Add some meaningful data to GitHub README
